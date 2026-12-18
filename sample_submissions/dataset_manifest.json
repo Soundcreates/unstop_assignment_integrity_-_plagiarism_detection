@@ -1,0 +1,246 @@
+{
+  "description": "Synthetic submission corpus. Independence describes overlap, not authorship. Video authorship labels describe the narration script.",
+  "submissions": [
+    {
+      "file": "submission_01_silk_road.pdf",
+      "scenario": "exact_copy",
+      "notes": "Copies the Silk Road reference. Shares text with the Word copy and the narrated clip.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_02_silk_routes_paraphrase.pdf",
+      "scenario": "paraphrase",
+      "notes": "Rewords the Silk Road reference.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_03_magna_carta.pdf",
+      "scenario": "external_copy",
+      "notes": "Copies the Magna Carta reference.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_04_black_death.pdf",
+      "scenario": "external_copy",
+      "notes": "Copies the Black Death reference.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_05_bletchley_park.pdf",
+      "scenario": "independent",
+      "notes": "Synthetic Bletchley Park passage with no intended overlap.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_06_silk_road_peer.docx",
+      "scenario": "exact_copy",
+      "notes": "Copies the Silk Road PDF's analytical body.",
+      "expected_status": "processed",
+      "shared_prompt": true,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_07_indian_independence.docx",
+      "scenario": "external_copy",
+      "notes": "Copies the Indian independence reference.",
+      "expected_status": "processed",
+      "shared_prompt": true,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_08_printing_press.docx",
+      "scenario": "paraphrase",
+      "notes": "Rewords the printing press reference.",
+      "expected_status": "processed",
+      "shared_prompt": true,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_09_black_death_paraphrase.docx",
+      "scenario": "paraphrase",
+      "notes": "Rewords the Black Death reference.",
+      "expected_status": "processed",
+      "shared_prompt": true,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_10_inca_roads.docx",
+      "scenario": "independent",
+      "notes": "Synthetic Inca roads passage with no intended overlap.",
+      "expected_status": "processed",
+      "shared_prompt": true,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_11_silk_road_video.mp4",
+      "scenario": "cross_modal",
+      "notes": "Synthetic narration reads the opening of the Silk Road passage verbatim.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_12_wetlands_video.mp4",
+      "scenario": "independent",
+      "notes": "Synthetic narration about original wetland field notes.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    },
+    {
+      "file": "submission_14_empty.pdf",
+      "scenario": "empty_pdf",
+      "notes": "Zero-byte PDF. The pipeline should skip it and keep going.",
+      "expected_status": "skipped",
+      "shared_prompt": false,
+      "authorship": "not_applicable"
+    },
+    {
+      "file": "submission_15_no_audio.mp4",
+      "scenario": "no_audio",
+      "notes": "Title-card video with its audio track removed. The pipeline should skip it without running transcription.",
+      "expected_status": "skipped",
+      "shared_prompt": false,
+      "authorship": "not_applicable"
+    },
+    {
+      "file": "submission_16_silk_road_paraphrase.docx",
+      "scenario": "paraphrase",
+      "notes": "Independently rewords the same Silk Road source as PDF 01 and DOCX 06.",
+      "expected_status": "processed",
+      "shared_prompt": false,
+      "authorship": "llm"
+    }
+  ],
+  "peer_pairs": [
+    {
+      "files": [
+        "submission_01_silk_road.pdf",
+        "submission_06_silk_road_peer.docx"
+      ],
+      "relationship": "exact_copy"
+    },
+    {
+      "files": [
+        "submission_01_silk_road.pdf",
+        "submission_02_silk_routes_paraphrase.pdf"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_02_silk_routes_paraphrase.pdf",
+        "submission_06_silk_road_peer.docx"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_04_black_death.pdf",
+        "submission_09_black_death_paraphrase.docx"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_01_silk_road.pdf",
+        "submission_11_silk_road_video.mp4"
+      ],
+      "relationship": "cross_modal"
+    },
+    {
+      "files": [
+        "submission_06_silk_road_peer.docx",
+        "submission_11_silk_road_video.mp4"
+      ],
+      "relationship": "cross_modal"
+    },
+    {
+      "files": [
+        "submission_01_silk_road.pdf",
+        "submission_16_silk_road_paraphrase.docx"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_02_silk_routes_paraphrase.pdf",
+        "submission_16_silk_road_paraphrase.docx"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_06_silk_road_peer.docx",
+        "submission_16_silk_road_paraphrase.docx"
+      ],
+      "relationship": "paraphrase"
+    },
+    {
+      "files": [
+        "submission_02_silk_routes_paraphrase.pdf",
+        "submission_11_silk_road_video.mp4"
+      ],
+      "relationship": "cross_modal_paraphrase"
+    },
+    {
+      "files": [
+        "submission_11_silk_road_video.mp4",
+        "submission_16_silk_road_paraphrase.docx"
+      ],
+      "relationship": "cross_modal_paraphrase"
+    }
+  ],
+  "external_pairs": [
+    {
+      "submission": "submission_01_silk_road.pdf",
+      "reference": "ref_01_silk_road.txt"
+    },
+    {
+      "submission": "submission_02_silk_routes_paraphrase.pdf",
+      "reference": "ref_01_silk_road.txt"
+    },
+    {
+      "submission": "submission_03_magna_carta.pdf",
+      "reference": "ref_09_magna_carta.txt"
+    },
+    {
+      "submission": "submission_04_black_death.pdf",
+      "reference": "ref_04_black_death.txt"
+    },
+    {
+      "submission": "submission_06_silk_road_peer.docx",
+      "reference": "ref_01_silk_road.txt"
+    },
+    {
+      "submission": "submission_07_indian_independence.docx",
+      "reference": "ref_06_indian_independence.txt"
+    },
+    {
+      "submission": "submission_08_printing_press.docx",
+      "reference": "ref_02_printing_press.txt"
+    },
+    {
+      "submission": "submission_09_black_death_paraphrase.docx",
+      "reference": "ref_04_black_death.txt"
+    },
+    {
+      "submission": "submission_11_silk_road_video.mp4",
+      "reference": "ref_01_silk_road.txt"
+    },
+    {
+      "submission": "submission_16_silk_road_paraphrase.docx",
+      "reference": "ref_01_silk_road.txt"
+    }
+  ]
+}
