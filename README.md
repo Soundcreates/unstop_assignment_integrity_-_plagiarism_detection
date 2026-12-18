@@ -41,6 +41,15 @@ tests/              External matching sanity check
 
 To call the pipeline from Python, import `pipeline` from `submission_integrity.pipeline`.
 
+## Models used
+
+| Stage | Model | How the pipeline uses it |
+| --- | --- | --- |
+| Text embeddings | `sentence-transformers/all-MiniLM-L6-v2` | Produces 384-dimensional vectors for peer and reference matching. Its tokenizer also measures chunk length. |
+| AI text classification | `fakespot-ai/roberta-base-ai-text-detection-v1` | Estimates AI authorship for each text chunk using a RoBERTa classifier. The report combines those scores into a document score. |
+| Speech recognition | Whisper Small via `Systran/faster-whisper-small` | Transcribes MP4 audio into timestamped text segments. It runs on CPU with INT8 quantization. |
+| Speech activity detection | Silero VAD v6, bundled with faster-whisper | Filters out sections without speech before transcription. |
+
 ## How scoring works
 
 1. Extract text with PyPDF and python-docx. Transcribe MP4 audio with faster-whisper Small on CPU and keep the time range of each transcript segment. Log unreadable and empty inputs and continue processing the batch.
