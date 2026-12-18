@@ -65,4 +65,4 @@ Publish a cohort index after the ingestion stage so each document sees the same 
 
 ## AI assistance
 
-Codex assisted with implementation, debugging, synthetic fixture generation, and documentation. The dataset is synthetic and contains no private student submissions.
+I used Codex to help choose Python dependencies for the pipeline, plan the scoring mechanism, build the report payload, generate the JSON and Markdown reports, and create the synthetic input data. The dataset contains no private student submissions.
