@@ -20,6 +20,34 @@ The first run downloads the embedding, transcription, and AI detection models fr
 - Each processed file gets a JSON report and a Markdown report under `output/<document_id>/`.
 - The [dataset manifest](sample_submissions/dataset_manifest.json) lists the intended matches, authorship labels, and skipped files. [EVALUATION.md](EVALUATION.md) gives the observed results.
 
+## Pipeline architecture
+
+```mermaid
+flowchart TD
+    CLI["integrity-check CLI"] --> Inputs["Discover PDF, DOCX, and MP4 submissions"]
+    Inputs --> Load["Extract text or transcribe audio"]
+    Load --> Normalize["Normalize text and remove shared prompts"]
+    Normalize --> Chunks["Split into chunks with page or timestamp metadata"]
+    Load -.-> Skipped["Record unreadable or empty files"]
+
+    Chunks --> Embed["Embed submission chunks with MiniLM"]
+    Embed --> PeerIndex["Build submission FAISS index"]
+    PeerIndex --> Peer["Find peer matches and exclude the same document"]
+
+    References["Bundled reference texts"] --> RefIndex["Chunk and embed references in a separate FAISS index"]
+    RefIndex --> External["Compare submission chunks with references"]
+    Chunks --> External
+
+    Chunks --> AI["Score AI likelihood with RoBERTa"]
+    Peer --> Payload["Build document scores, risk labels, and match evidence"]
+    External --> Payload
+    AI --> Payload
+
+    Payload --> Reports["Write one JSON and one Markdown report per document"]
+    Payload --> Summary["Write batch summary CSV"]
+    Skipped --> Summary
+```
+
 ## Project layout
 
 ```text
@@ -65,6 +93,28 @@ To call the pipeline from Python, import `pipeline` from `submission_integrity.p
 - PDF page numbers and video segment timestamps are available. DOCX extraction has no reliable rendered page numbers and the reports use passages to locate matches in Word. Image-only PDFs require OCR beyond this prototype.
 
 ## Scaling to 10,000 submissions
+
+```mermaid
+flowchart TD
+    Upload["Submissions arrive"] --> Storage["Store original files in object storage"]
+    Storage --> Intake["Enqueue one extraction job per file"]
+    Intake --> DocsQueue["Document parsing queue"]
+    Intake --> VideoQueue["Video transcription queue"]
+    DocsQueue --> Docs["CPU workers extract PDF and DOCX text"]
+    VideoQueue --> Video["Transcription workers use GPUs as demand grows"]
+    Docs --> Chunks["Normalize text and store chunks with citation metadata"]
+    Video --> Chunks
+
+    Chunks --> Embed["Batch embedding jobs and store normalized vectors"]
+    Embed --> Index["Publish the cohort HNSW index after ingestion"]
+    Index --> Jobs["Enqueue scoring jobs"]
+    Jobs --> Match["Retrieve candidates, exclude self-matches, and rerank with exact cosine similarity"]
+    Reference["Separate reference index"] --> Match
+    Jobs --> AI["Batch AI likelihood scoring"]
+    Chunks -.-> AI
+    Match --> Reports["Write per-document reports and a batch summary"]
+    AI --> Reports
+```
 
 Store original files in object storage and enqueue one extraction job per file. Use separate queues for CPU document parsing and resource-intensive video transcription. Keep transcription models loaded per worker, batch model inference, and use GPU workers for video or inference when queue delay and measured throughput justify the cost. Bound concurrency by memory and transcript duration. Use input hashes and model versions as job keys so retries can reuse completed extraction and embeddings.
 
