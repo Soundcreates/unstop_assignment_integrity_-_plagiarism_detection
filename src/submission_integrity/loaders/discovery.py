@@ -11,15 +11,15 @@ def _load_file(file_path: Path): #used when filepath is a single file
     suffix = file_path.suffix.lower()
 
     if suffix == ".pdf":
-        from loaders.pdf import load_pdf
+        from submission_integrity.loaders.pdf import load_pdf
 
         return load_pdf(file_path)
     if suffix == ".docx":
-        from loaders.docx import load_docx
+        from submission_integrity.loaders.docx import load_docx
 
         return load_docx(file_path)
     if suffix == ".mp4":
-        from loaders.mp4 import load_mp4_local
+        from submission_integrity.loaders.mp4 import load_mp4_local
 
         return load_mp4_local(str(file_path))
 

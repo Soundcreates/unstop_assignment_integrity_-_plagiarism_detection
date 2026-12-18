@@ -2,15 +2,15 @@ import logging
 from pathlib import Path
 from typing import Union
 
-from chunker.chunker import chunk_documents
-from embeddor.embed import embed_documents, init_embeddings
-from loaders.orchestrator_loader import orchestrate_loading
-from loaders.normalizer import normalize_documents
-from vector_index.indexer import add_vectors_to_index, init_index
-from checks.internal_similarity import internal_peer_similarity_check
-from checks.external_similarity import external_similarity_check
-from checks.ai_likelihood import ai_likelihood_check
-from payload import build_payload, write_reports
+from submission_integrity.chunking import chunk_documents
+from submission_integrity.embeddings import embed_documents, init_embeddings
+from submission_integrity.loaders.discovery import orchestrate_loading
+from submission_integrity.normalization import normalize_documents
+from submission_integrity.search.indexer import add_vectors_to_index, init_index
+from submission_integrity.checks.internal_similarity import internal_peer_similarity_check
+from submission_integrity.checks.external_similarity import external_similarity_check
+from submission_integrity.checks.ai_likelihood import ai_likelihood_check
+from submission_integrity.reports import build_payload, write_reports
 
 
 logger = logging.getLogger(__name__)

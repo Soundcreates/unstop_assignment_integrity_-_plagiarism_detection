@@ -23,15 +23,11 @@ dependencies = [
 ]
 
 [project.scripts]
-integrity-check = "main:main"
-
-[tool.setuptools]
-py-modules = ["main", "payload", "pipeline"]
+integrity-check = "submission_integrity.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["checks*", "chunker*", "embeddor*", "loaders*", "scripts*", "vector_index*", "reference"]
-namespaces = true
+where = ["src"]
+namespaces = false
 
 [tool.setuptools.package-data]
-reference = ["*.txt"]
+submission_integrity = ["data/reference/*.txt"]

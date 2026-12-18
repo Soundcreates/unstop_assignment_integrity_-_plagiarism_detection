@@ -1,6 +1,6 @@
 import logging
 
-from vector_index.similarity import check_similarity 
+from submission_integrity.search.similarity import check_similarity 
 
 
 logger = logging.getLogger(__name__)

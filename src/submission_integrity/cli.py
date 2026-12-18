@@ -44,7 +44,7 @@ def main():
     )
 
     logging.info("Loading the pipeline and machine learning libraries.")
-    from pipeline import pipeline
+    from submission_integrity.pipeline import pipeline
 
     payload = pipeline(
         input_path=args.input_dir,

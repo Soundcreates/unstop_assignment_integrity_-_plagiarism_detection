@@ -20,6 +20,27 @@ The first run downloads the embedding, transcription, and AI detection models fr
 - Each processed file gets a JSON report and a Markdown report under `output/<document_id>/`.
 - The [dataset manifest](sample_submissions/dataset_manifest.json) lists the intended matches, authorship labels, and skipped files. [EVALUATION.md](EVALUATION.md) gives the observed results.
 
+## Project layout
+
+```text
+src/submission_integrity/
+  cli.py            Command-line arguments and logging
+  pipeline.py       Runs the processing steps in order
+  loaders/          File discovery and PDF, DOCX, and MP4 extraction
+  normalization.py  Text cleanup and shared prompt handling
+  chunking.py       Text splitting
+  embeddings.py     Embedding model and vector generation
+  checks/           Peer, external reference, and AI checks
+  search/           FAISS indexing, vector search, and reference ingestion
+  reports.py        Scores and report output
+  data/reference/   Text bundled for the external reference check
+sample_submissions/ Labeled assignment corpus and manifest
+input/              Extra demo inputs
+tests/              External matching sanity check
+```
+
+To call the pipeline from Python, import `pipeline` from `submission_integrity.pipeline`.
+
 ## How scoring works
 
 1. Extract text with PyPDF and python-docx. Transcribe MP4 audio with faster-whisper Small on CPU and keep the time range of each transcript segment. Log unreadable and empty inputs and continue processing the batch.

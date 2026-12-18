@@ -5,9 +5,9 @@ from typing import Union
 
 from langchain_core.documents import Document
 
-from embeddor.embed import embed_documents
-from scripts.ingestion import DEFAULT_REFERENCE_DIR, get_reference_index
-from vector_index.similarity import check_similarity
+from submission_integrity.embeddings import embed_documents
+from submission_integrity.search.references import DEFAULT_REFERENCE_DIR, get_reference_index
+from submission_integrity.search.similarity import check_similarity
 
 
 logger = logging.getLogger(__name__)

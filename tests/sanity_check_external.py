@@ -1,8 +1,8 @@
 
 from langchain_core.documents import Document
 
-from chunker.chunker import chunk_documents
-from checks.external_similarity import DEFAULT_REFERENCE_DIR, external_similarity_check
+from submission_integrity.chunking import chunk_documents
+from submission_integrity.checks.external_similarity import DEFAULT_REFERENCE_DIR, external_similarity_check
 
 
 def main():

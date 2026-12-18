@@ -6,12 +6,12 @@ from typing import Union
 
 from langchain_core.documents import Document
 
-from chunker.chunker import chunk_documents
-from embeddor.embed import embed_documents, init_embeddings
-from vector_index.indexer import add_vectors_to_index, init_index
+from submission_integrity.chunking import chunk_documents
+from submission_integrity.embeddings import embed_documents, init_embeddings
+from submission_integrity.search.indexer import add_vectors_to_index, init_index
 
 
-DEFAULT_REFERENCE_DIR = Path(__file__).resolve().parent.parent / "reference"
+DEFAULT_REFERENCE_DIR = Path(__file__).resolve().parent.parent / "data" / "reference"
 logger = logging.getLogger(__name__)
 
 

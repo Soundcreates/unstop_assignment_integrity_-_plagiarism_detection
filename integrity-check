@@ -7,4 +7,5 @@ if [ ! -x "$PROJECT_PYTHON" ]; then
     PROJECT_PYTHON=python3
 fi
 
-exec "$PROJECT_PYTHON" "$SCRIPT_DIR/main.py" "$@"
+PYTHONPATH="$SCRIPT_DIR/src${PYTHONPATH:+:$PYTHONPATH}" \
+    exec "$PROJECT_PYTHON" -m submission_integrity.cli "$@"
